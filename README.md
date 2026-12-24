@@ -19,3 +19,13 @@ VomisTR solicita que se entregue lo siguiente para dar por finalizado el proyect
 -	Código fuente en Java dentro de Repositorio GIT 
 -	Diagrama UML de clases
 -	Pruebas unitarias con cobertura sobre el 90%
+
+## Ejecución local (JDK 11+)
+
+`javac -encoding UTF-8 -d build atencion/src/atencion/*.java`
+
+`java -cp build atencion.Menu`
+
+Prototipo de consola: datos en memoria y ejemplos ficticios. El enunciado contempla más gestión de tickets y cobertura de pruebas que la implementación todavía no completa.
+
+Prueba de regresión sin dependencias, después de compilar las clases indicadas: `javac -encoding UTF-8 -cp build -d build tests/Smoke.java && java -cp build Smoke`.

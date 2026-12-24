@@ -35,8 +35,8 @@ public class Cliente {
 	}
 
 	public void setRun(String run) {
-		if (nombre.length()>=9)
-            this.nombre = run;
+		if (run != null && run.matches("[0-9]{7,8}-[0-9Kk]"))
+            this.run = run;
         else
             System.out.println("El RUT debe tener el formato 1234567-8");
 	}
@@ -46,7 +46,7 @@ public class Cliente {
 	}
 
 	public void setNombre(String nombre) {
-		 if (nombre.length()>0)
+		 if (nombre != null && !nombre.isBlank())
 	            this.nombre = nombre;
 	        else
 	            System.out.println("Nombre debe tener al menos un caracter");
@@ -58,7 +58,7 @@ public class Cliente {
 	
 
 	public void setTelefono(String telefono) {
-		if (telefono.length()>9)
+		if (telefono != null && telefono.matches("[0-9]{9}"))
             this.telefono = telefono;
         else
             System.out.println("El numero telefonico debe tener 9 numeros ej:977993520");
@@ -70,7 +70,7 @@ public class Cliente {
 	}
 
 	public void setEmail(String email) {
-		if (email.length()>0)
+		if (email != null && email.matches("[^\\s@]+@[^\\s@]+\\.[^\\s@]+"))
             this.email = email;
         else
             System.out.println("el mail debe tener ser en el siguiente formato mail@dominio.xxx");

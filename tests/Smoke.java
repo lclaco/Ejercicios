@@ -1,0 +1,1 @@
+import atencion.*;class Smoke {public static void main(String[] args){Cliente c=new Cliente();c.setRun("12345678-9");c.setNombre("Demo");c.setTelefono("123456789");c.setEmail("demo@example.com");if(!"12345678-9".equals(c.getRun())||!"Demo".equals(c.getNombre())||!"123456789".equals(c.getTelefono())||!"demo@example.com".equals(c.getEmail()))throw new AssertionError();}}

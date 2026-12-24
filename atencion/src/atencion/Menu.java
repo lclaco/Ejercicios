@@ -7,6 +7,7 @@ import java.util.Scanner;
 
 public class Menu {
 
+	private static final Scanner scanner = new Scanner(System.in);
 	private static ArrayList<Cliente> clientes = new ArrayList<>();
 	private static ArrayList<Ejecutivo> ejecutivos = new ArrayList<>();
 	private static ArrayList<Producto> productos = new ArrayList<>();
@@ -57,7 +58,7 @@ public class Menu {
 			
 		} while (opcionSeleccionada != OPCION_MENU_SALIR);
 		
-		System.out.printf("SeleccionÛ la opciÛn %d", opcionSeleccionada);
+		System.out.printf("Seleccion√≥ la opci√≥n %d", opcionSeleccionada);
 	}
 
 	private static void cargarDatos() {
@@ -65,7 +66,7 @@ public class Menu {
 		clientes.add(new Cliente("12312312-2", "Raul Perez", "123456789", "Raul@Raul.com",true));
 		clientes.add(new Cliente("12312312-3", "Pedro Perez", "123456789", "Pedro@Pedro.com",false));
 		clientes.add(new Cliente("12312312-4", "Carlos Perez", "123456789", "Carlos@Carlos.com",false));
-		clientes.add(new Cliente("12312312-5", "JosÈ Perez", "123456789", "Jose@Jose.com",true));
+		clientes.add(new Cliente("12312312-5", "Jos√© Perez", "123456789", "Jose@Jose.com",true));
 		
 		
 	    productos.add(new Producto("fibra300")); 
@@ -79,7 +80,7 @@ public class Menu {
 		ejecutivos.add(new Ejecutivo("22312312-2", "Raul Perez", "Raul@Raul.com","back office","soporte tecnico N2"));
 		ejecutivos.add(new Ejecutivo("22312312-3", "Pedro Perez", "Pedro@Pedro.com","redes","tecnico en redes"));
 		ejecutivos.add(new Ejecutivo("22312312-4", "Carlos Perez", "Carlos@Carlos.com","redes externas","tecnico en redes"));
-		ejecutivos.add(new Ejecutivo("22312312-5", "JosÈ Perez", "Jose@Jose.com","supervisor planta","ing redes"));
+		ejecutivos.add(new Ejecutivo("22312312-5", "Jos√© Perez", "Jose@Jose.com","supervisor planta","ing redes"));
 		
 	}
 
@@ -95,10 +96,13 @@ public class Menu {
 		System.out.println("8. IMPRIMIR TICKET");
 		System.out.println("9. EXIT");
 		
-		System.out.println("\n-------------------------------- \n *POR FAVOR DIGITE UNA OPCI”N* \n--------------------------------");
+		System.out.println("\n-------------------------------- \n *POR FAVOR DIGITE UNA OPCI√ìN* \n--------------------------------");
 		
-		Scanner scanner = new Scanner( System.in);		
-		int opcionSeleccionada = scanner.nextInt();
+				
+		if (!scanner.hasNextLine()) return OPCION_MENU_SALIR;
+		int opcionSeleccionada;
+		try { opcionSeleccionada = Integer.parseInt(scanner.nextLine().trim()); }
+		catch (NumberFormatException e) { System.out.println("Ingrese una opci√≥n num√©rica"); return 0; }
 		
 		return opcionSeleccionada;
 		
@@ -160,11 +164,12 @@ public class Menu {
 		// public Ticket(int numeroTicket, LocalDateTime fechaHoraActual, Cliente cliente, Producto producto, String consulta,
 		//String solucion, String estado, Ejecutivo ejecutivo, Ejecutivo especialista)
 		System.out.println("ingrese el RUN del cliente");
-		Scanner scanner = new Scanner(System.in);
+		
 		String run = scanner.nextLine();
 		for(Cliente cliente1 : clientes) {
 			if (cliente1.getRun().equalsIgnoreCase(run)) {
 				System.out.printf("\n-------------------------------- \n Tiene Casos Abiertos: %b%n \n \n",cliente1.isSolicitud());
+				return;
 			}
 		}
 		
@@ -178,7 +183,7 @@ public class Menu {
 	//Cliente(String run, String nombre, String telefono, String email,boolean solicitud ==false)
 	
 	private static void crearCliente() {
-		Scanner scanner = new Scanner(System.in);
+		
 		
 		System.out.println("Por favor ingrese el RUN del cliente");
 		String rutCliente = scanner.nextLine();
@@ -186,34 +191,40 @@ public class Menu {
 		System.out.println("Por favor ingrese el Nombre del cliente");
 		String nombreCliente = scanner.nextLine();
 			
-		System.out.println("Por favor ingrese el TelefÛno del cliente");
-		int telefonoCliente = scanner.nextInt();
+		System.out.println("Por favor ingrese el Telef√≥no del cliente");
+		String telefonoCliente = scanner.nextLine().trim();
 		
 		System.out.println("Por favor ingrese el Mail del cliente");
 		String emailCliente = scanner.nextLine();
 		
 		
 		
-		Cliente nuevoCliente = new Cliente ();
+		Cliente nuevoCliente = new Cliente();
+		nuevoCliente.setRun(rutCliente);
+		nuevoCliente.setNombre(nombreCliente);
+		nuevoCliente.setTelefono(telefonoCliente);
+		nuevoCliente.setEmail(emailCliente);
+		if (nuevoCliente.getRun() == null || nuevoCliente.getNombre() == null || nuevoCliente.getTelefono() == null || nuevoCliente.getEmail() == null) { System.out.println("Datos inv√°lidos; cliente no registrado"); return; }
 		clientes.add(nuevoCliente);
 	}
 	
 	private static void verCliente() {
 		for (Cliente cliente1 : clientes) {
-			System.out.printf("\n-------------------------------- \n Run: %s Nombre: %s TelefÛno: %s Mail: %s Casos Abiertos: %b%n \n \n",cliente1.getRun(), cliente1.getNombre(),cliente1.getTelefono(), cliente1.getEmail(), cliente1.isSolicitud());
+			System.out.printf("\n-------------------------------- \n Run: %s Nombre: %s Telef√≥no: %s Mail: %s Casos Abiertos: %b%n \n \n",cliente1.getRun(), cliente1.getNombre(),cliente1.getTelefono(), cliente1.getEmail(), cliente1.isSolicitud());
 		}
 		
 	}
 	
 	private static Cliente buscarCliente() {
 		System.out.println("ingrese el RUN del cliente");
-		Scanner scanner = new Scanner(System.in);
+		
 		String run = scanner.nextLine();
 		
 		for(Cliente cliente1 : clientes) {
 			if (cliente1.getRun().equalsIgnoreCase(run)) {
 
-				System.out.printf("\n-------------------------------- \n Run: %s Nombre: %s TelefÛno: %s Mail: %s Casos Abiertos: %b%n \n \n",cliente1.getRun(), cliente1.getNombre(),cliente1.getTelefono(), cliente1.getEmail(), cliente1.isSolicitud());
+				System.out.printf("\n-------------------------------- \n Run: %s Nombre: %s Telef√≥no: %s Mail: %s Casos Abiertos: %b%n \n \n",cliente1.getRun(), cliente1.getNombre(),cliente1.getTelefono(), cliente1.getEmail(), cliente1.isSolicitud());
+				return cliente1;
 			}
 		}
 		
@@ -227,7 +238,7 @@ public class Menu {
 	//Ejecutivo(String run, String nombre, String email, String tipo, String especialidad)
 	
 	private static void crearEjecutivo() {
-		Scanner scanner = new Scanner(System.in);
+		
 		
 		System.out.println("Por favor ingrese el RUN del ejecutivo");
 		String rutEjecutivo = scanner.nextLine();
@@ -244,7 +255,7 @@ public class Menu {
 		System.out.println("Por favor ingrese la especialidad del ejecutivo");
 		String especialidadEjecutivo = scanner.nextLine();
 		
-		Ejecutivo nuevoEjecutivo = new Ejecutivo ();
+		Ejecutivo nuevoEjecutivo = new Ejecutivo(rutEjecutivo, nombreEjecutivo, emailEjecutivo, tipoEjecutivo, especialidadEjecutivo);
 		ejecutivos.add(nuevoEjecutivo);
 		
 	}	
@@ -258,12 +269,13 @@ public class Menu {
 	
 	private static Ejecutivo buscarEjecutivo() {		
 		System.out.println("ingrese el RUN del Ejecutivo");
-		Scanner scanner = new Scanner(System.in);
+		
 		String run = scanner.nextLine();
 		
 		for(Ejecutivo ejecutivo1 : ejecutivos) {
 			if (ejecutivo1.getRun().equalsIgnoreCase(run)) {
 				System.out.printf("\n-------------------------------- \n Run: %s Nombre: %s Mail: %s Tipo de Ejecutivo: %s Especialidad: %s \n \n", ejecutivo1.getRun(), ejecutivo1.getNombre(), ejecutivo1.getEmail(), ejecutivo1.getTipo(), ejecutivo1.getEspecialidad());
+				return ejecutivo1;
 			}
 		}
 		
@@ -276,7 +288,7 @@ public class Menu {
 	private static void generarConsulta() {
 		
 		System.out.println("escriba la consulta del cliente");
-		Scanner scanner = new Scanner( System.in);
+		
 		String consulta = scanner.nextLine();
 		
 		System.out.println("escriba la solucion al problema");		

@@ -6,15 +6,15 @@ import java.util.Scanner;
 
 
 public class Ticket {
-	//	Número de ticket
+	//	NÃºmero de ticket
 	//	La fecha y hora de la llamada
-	//	Los datos del cliente (nombre, rut, teléfono y correo electrónico como mínimo)
+	//	Los datos del cliente (nombre, rut, telÃ©fono y correo electrÃ³nico como mÃ­nimo)
 	//	Producto afectado (fibra300, fibra600, fibra900 o Movil80G, Movil150G, Movil200G)
 	//	La consulta o problema
 	//	El estado (abierto, cerrado o derivado)
-	//	La solución que se entregó (necesario para cerrar el ticket)
-	//	Quién atendió
-	//	Y el especialista a quién se derivó el problema en caso que corresponda
+	//	La soluciÃ³n que se entregÃ³ (necesario para cerrar el ticket)
+	//	QuiÃ©n atendiÃ³
+	//	Y el especialista a quiÃ©n se derivÃ³ el problema en caso que corresponda
 	
 	
 	//System.out.println( fechaHoraActual );	
@@ -30,7 +30,7 @@ public class Ticket {
 	private Ejecutivo especialista;
 	
 	
-	public final static String ESTADO_ABIERTO = "ABIETO";
+	public final static String ESTADO_ABIERTO = "ABIERTO";
 	public final static String ESTADO_CERRADO = "CERRADO";
 	public final static String ESTADO_DERIVADO = "DERIVADO";
 	
